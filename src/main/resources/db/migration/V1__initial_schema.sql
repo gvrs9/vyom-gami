@@ -1,0 +1,2 @@
+-- Initial schema placeholder. Add versioned migrations here.
+-- Example: CREATE TABLE ...;
