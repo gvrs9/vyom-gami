@@ -1,0 +1,43 @@
+spring:
+  application:
+    name: vyom-gami
+
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/vyom_gami}
+    username: ${DB_USERNAME:vyom}
+    password: ${DB_PASSWORD:vyom_local_only}
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        format_sql: true
+
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+
+  batch:
+    jdbc:
+      initialize-schema: never
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,prometheus
+  endpoint:
+    health:
+      probes:
+        enabled: true
+
+logging:
+  level:
+    root: INFO
+    dev.vyomgami: DEBUG
+
+server:
+  shutdown: graceful
