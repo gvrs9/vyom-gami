@@ -8,6 +8,11 @@ spring:
     password: ${DB_PASSWORD:vyom_local_only}
     driver-class-name: org.postgresql.Driver
 
+  security:
+    user:
+      name: admin
+      password: ${APP_ADMIN_PASSWORD}
+
   jpa:
     open-in-view: false
     hibernate:
@@ -15,10 +20,15 @@ spring:
     properties:
       hibernate:
         format_sql: true
+        default_schema: booking
 
   flyway:
     enabled: true
     locations: classpath:db/migration
+    default-schema: public
+    schemas:
+      - public
+      - booking
 
   batch:
     jdbc:
@@ -33,6 +43,10 @@ management:
     health:
       probes:
         enabled: true
+  otlp:
+    metrics:
+      export:
+        enabled: false
 
 logging:
   level:
@@ -41,3 +55,19 @@ logging:
 
 server:
   shutdown: graceful
+
+---
+spring:
+  config:
+    activate:
+      on-profile: "default | local"
+
+logging:
+  file:
+    name: logs/vyom-gami.log
+  logback:
+    rollingpolicy:
+      file-name-pattern: logs/vyom-gami.%d{yyyy-MM-dd}.%i.log.gz
+      max-file-size: 10MB
+      max-history: 5
+      clean-history-on-start: true
